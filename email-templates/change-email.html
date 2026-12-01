@@ -1,0 +1,141 @@
+<!-- SpeakZilla — "Change Email Address" template, used when a guest saves their level (sign-up after the test,
+     speakzilla-mobile/docs/SIGNUP-AFTER-TEST.md): the guest account gets its email this way, keeping its level and
+     coach, so this email is in effect the sign-up email for every new learner from that release on.
+     Paste into Supabase → Authentication → Email Templates → Change Email Address. Made from confirm-signup.html.
+     Original note: English, Korean, Japanese, Chinese (Simplified, Traditional) in one file.
+     Paste into Supabase → Authentication → Email Templates → Confirm signup.
+     Subject: see README.md (it is a template too).
+
+     Supabase keeps one template per email, so the language is chosen inside it.
+     The app writes the learner's language into the account's user_metadata
+     (signUp in speakzilla-mobile/lib/api.ts), which arrives here as .Data.
+     Every account made before v1.3 has no language at all: that case MUST fall
+     through to English without an error, which is what the printf is for — it
+     turns "missing" into a string, so the comparisons below never see a nil.
+
+     Table layout and inline styles throughout: Outlook and older Gmail ignore
+     <style> blocks, flexbox and grid, so anything structural has to be a table. -->
+{{ $lang := printf "%v" .Data.locale }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background:#f2f8f8;margin:0;padding:32px 12px;">
+  <tr>
+    <td align="center">
+
+      <!-- Preview line: shown in the inbox list, hidden in the message body. The code itself (2026-10-22), so it
+           can be read without opening the email -- even from the spam folder, where Gmail disables links. -->
+      <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+        {{ if eq $lang "ko" }}인증 코드: {{ .Token }}. 앱에 입력하면 레벨이 저장돼요.
+        {{ else if eq $lang "ja" }}確認コード：{{ .Token }}。アプリに入力すると、レベルが保存されます。
+        {{ else if eq $lang "zh-Hans" }}验证码：{{ .Token }}。在应用里输入，就能保存你的水平。
+        {{ else if eq $lang "zh-Hant" }}驗證碼：{{ .Token }}。在 App 裡輸入，就能儲存你的程度。
+        {{ else }}Your code: {{ .Token }}. Type it in the app to save your level.{{ end }}
+      </div>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+             style="max-width:480px;background:#ffffff;border-radius:16px;overflow:hidden;
+                    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Apple SD Gothic Neo','Malgun Gothic','Hiragino Sans','Yu Gothic',Meiryo,Arial,sans-serif;">
+
+        <tr>
+          <td style="background:#12c4b8;padding:22px 28px;" align="left">
+            <img src="https://speakzilla.app/assets/icon.png" width="34" height="34" alt=""
+                 style="vertical-align:middle;border-radius:9px;border:2px solid #ffffff;">
+            <span style="color:#0f0e17;font-size:19px;font-weight:700;vertical-align:middle;
+                         padding-left:10px;letter-spacing:-0.2px;">SpeakZilla</span>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:32px 28px 8px;">
+            <h1 style="margin:0 0 10px;font-size:22px;line-height:1.3;color:#0f0e17;">
+              {{ if eq $lang "ko" }}레벨을 저장하세요
+              {{ else if eq $lang "ja" }}レベルを保存しましょう
+              {{ else if eq $lang "zh-Hans" }}保存你的水平
+              {{ else if eq $lang "zh-Hant" }}儲存你的程度
+              {{ else }}Save your level{{ end }}
+            </h1>
+            <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#46504e;word-break:keep-all;">
+              {{ if eq $lang "ko" }}SpeakZilla에 오신 것을 환영해요. 앱에 아래 코드를 입력하면 이메일 확인이 끝나고, 레벨과 점수가 계정에 저장돼요. 그다음 바로 레슨 1을 시작하세요.
+              {{ else if eq $lang "ja" }}SpeakZillaへようこそ。アプリに次のコードを入力すると、メールアドレスの確認が完了し、レベルとスコアがアカウントに保存されます。そのまますぐにレッスン1を始めましょう。
+              {{ else if eq $lang "zh-Hans" }}欢迎来到 SpeakZilla。在应用里输入下面的验证码，就能完成邮箱确认，你的水平和分数也会保存到账号里。然后马上开始第 1 课。
+              {{ else if eq $lang "zh-Hant" }}歡迎來到 SpeakZilla。在 App 裡輸入下方的驗證碼，就能完成電子郵件確認，你的程度和分數也會儲存到帳號裡。接著馬上開始第 1 課。
+              {{ else }}Welcome to SpeakZilla. Type this code in the app to confirm your email.
+              Your level and scores are then saved to your account, and Lesson 1 is ready.{{ end }}
+            </p>
+          </td>
+        </tr>
+
+        <!-- The code (2026-10-22): typed into the app, it works where the link does not. -->
+        <tr>
+          <td align="center" style="padding:0 28px 6px;">
+            <div style="display:inline-block;background:#f2f8f8;border-radius:12px;padding:14px 26px;
+                        font-size:34px;font-weight:800;letter-spacing:8px;color:#0f0e17;
+                        font-family:'SF Mono',Menlo,Consolas,'Courier New',monospace;">{{ .Token }}</div>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:6px 28px 18px;">
+            <p style="margin:0;font-size:13px;line-height:1.6;color:#6e6d7a;word-break:keep-all;">
+              {{ if eq $lang "ko" }}코드는 1시간 동안 쓸 수 있어요. 이 휴대폰에서 메일을 열었다면 아래 버튼을 눌러도 돼요.
+              {{ else if eq $lang "ja" }}コードは1時間有効です。このスマートフォンでメールを開いている場合は、下のボタンでも確認できます。
+              {{ else if eq $lang "zh-Hans" }}验证码 1 小时内有效。如果你在这部手机上打开邮件，也可以点下面的按钮。
+              {{ else if eq $lang "zh-Hant" }}驗證碼 1 小時內有效。如果你在這支手機上打開郵件，也可以點下方的按鈕。
+              {{ else }}The code works for one hour. On this phone, you can also tap the button.{{ end }}
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:0 28px 8px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#ff6b35" style="border-radius:12px;">
+                  <a href="{{ .ConfirmationURL }}"
+                     style="display:inline-block;padding:15px 34px;font-size:16px;font-weight:700;
+                            color:#ffffff;text-decoration:none;border-radius:12px;">
+                    {{ if eq $lang "ko" }}이메일 확인하기{{ else if eq $lang "ja" }}メールアドレスを確認{{ else if eq $lang "zh-Hans" }}确认邮箱{{ else if eq $lang "zh-Hant" }}確認電子郵件{{ else }}Confirm my email{{ end }}
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:22px 28px 30px;">
+            <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:#6e6d7a;">
+              {{ if eq $lang "ko" }}버튼이 눌리지 않으면 아래 주소를 브라우저에 붙여 넣으세요.
+              {{ else if eq $lang "ja" }}ボタンが使えない場合は、次のURLをブラウザに貼り付けてください。
+              {{ else if eq $lang "zh-Hans" }}如果按钮无法使用，请把下面的链接粘贴到浏览器中：
+              {{ else if eq $lang "zh-Hant" }}如果按鈕無法使用，請將下方連結貼到瀏覽器中：
+              {{ else }}If the button does not work, paste this into your browser:{{ end }}
+            </p>
+            <p style="margin:0 0 22px;font-size:12px;line-height:1.5;word-break:break-all;">
+              <a href="{{ .ConfirmationURL }}" style="color:#ff6b35;">{{ .ConfirmationURL }}</a>
+            </p>
+            <p style="margin:0;font-size:13px;line-height:1.6;color:#86908e;border-top:1px solid #e1eaea;padding-top:18px;word-break:keep-all;">
+              {{ if eq $lang "ko" }}SpeakZilla에서 이메일을 입력한 적이 없다면 이 메일은 무시하셔도 돼요. 아무 일도 일어나지 않아요.
+              {{ else if eq $lang "ja" }}SpeakZillaでメールアドレスを入力した覚えがない場合は、このメールを無視してください。何も起こりません。
+              {{ else if eq $lang "zh-Hans" }}如果你没有在 SpeakZilla 输入过这个邮箱，可以忽略这封邮件，什么都不会发生。
+              {{ else if eq $lang "zh-Hant" }}如果你沒有在 SpeakZilla 輸入過這個電子郵件地址，可以忽略這封郵件，不會有任何影響。
+              {{ else }}If you did not enter this address in SpeakZilla, you can ignore this email.
+              Nothing will happen.{{ end }}
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
+        <tr>
+          <td align="center" style="padding:18px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+                                    font-size:12px;color:#86908e;line-height:1.6;">
+            <a href="https://speakzilla.app{{ if eq $lang "ko" }}/ko/{{ else if eq $lang "ja" }}/ja/{{ else if eq $lang "zh-Hans" }}/zh-hans/{{ else if eq $lang "zh-Hant" }}/zh-hant/{{ end }}" style="color:#86908e;">speakzilla.app</a>
+            &nbsp;·&nbsp;
+            <a href="https://speakzilla.app{{ if eq $lang "ko" }}/ko{{ else if eq $lang "ja" }}/ja{{ else if eq $lang "zh-Hans" }}/zh-hans{{ else if eq $lang "zh-Hant" }}/zh-hant{{ end }}/privacy" style="color:#86908e;">{{ if eq $lang "ko" }}개인정보 처리방침{{ else if eq $lang "ja" }}プライバシーポリシー{{ else if eq $lang "zh-Hans" }}隐私政策{{ else if eq $lang "zh-Hant" }}隱私權政策{{ else }}Privacy{{ end }}</a>
+            &nbsp;·&nbsp;
+            <a href="mailto:support@speakzilla.app" style="color:#86908e;">support@speakzilla.app</a>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>

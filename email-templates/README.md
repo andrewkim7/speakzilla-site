@@ -6,6 +6,7 @@ Paste into **Supabase → Authentication → Email Templates**.
 | --- | --- | --- |
 | `confirm-signup.html` | Confirm signup | see **Subjects** below |
 | `reset-password.html` | Reset Password | see **Subjects** below |
+| `change-email.html` | Change Email Address | the same line as Confirm signup (the code in the subject) |
 
 Both use `{{ .ConfirmationURL }}` and, since the Korean and Japanese work,
 `{{ .Data.locale }}`.
@@ -68,6 +69,11 @@ Confirm signup (since 2026-10-22 the 6-digit code is in the subject, so it shows
 notification and the inbox list; 228 characters):
 
     {{$l:=print .Data.locale}}{{if eq $l "ko"}}인증 코드 {{.Token}}{{else if eq $l "ja"}}確認コード {{.Token}}{{else if eq $l "zh-Hans"}}验证码 {{.Token}}{{else if eq $l "zh-Hant"}}驗證碼 {{.Token}}{{else}}Your code: {{.Token}}{{end}} · SpeakZilla
+
+Change Email Address (2026-12-01, for sign-up after the test: a guest who saves their level with an email gets
+THIS email, not Confirm signup, so it carries the same code; paste the Confirm signup line above unchanged).
+Tested under Go html/template against nine account shapes (none, en, ko, ja, zh-Hans, zh-Hant, a bare zh, null,
+a number): no errors, exactly one language each, English whenever in doubt.
 
 Reset Password:
 
