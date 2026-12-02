@@ -1,7 +1,7 @@
 # SpeakZilla Privacy Policy
 
 **Effective date:** 19 August 2026
-**Last updated:** 16 November 2026
+**Last updated:** 2 December 2026
 
 SpeakZilla ("SpeakZilla", "we", "us") is a pronunciation-practice app
 operated by Andrew Kim, Ontario, Canada. This policy explains
@@ -14,8 +14,7 @@ If you have questions, contact us at **support@speakzilla.app**.
 
 ## 1. Who this policy covers
 
-This policy applies to everyone who creates an account or uses SpeakZilla
-on the web or in our mobile apps.
+This policy applies to everyone who uses SpeakZilla on the web or in our mobile apps, whether or not you have created an account.
 
 ## 2. Information we collect
 
@@ -26,6 +25,12 @@ on the web or in our mobile apps.
 - A display name, which by default is derived from your email address.
 - If you sign in with Apple or Google instead of a password: the email address that provider gives us and, where the provider shares them, your name and profile picture, which we show on your Profile screen. We receive nothing else from your Apple or Google account, and we never see that account's password.
 - Two settings, so the app behaves correctly for you: your **time zone** (so that daily limits, streaks and missions turn over at your own midnight) and your **chosen app language** (so that account email reaches you in it).
+
+**a-1) Before you create an account**
+- You can meet the coaches and find your level before signing up. To make this work, the app creates a temporary account the first time you open it. It is a random identifier only: no email address, no name and no password.
+- Under it we keep your chosen app language and time zone, the coach you picked, your level result, and the transcript and scores of the sentences you said (Sections 2(b), 2(c) and 3 apply in the same way).
+- When you sign up, the temporary account becomes your account and these carry over, so you do not start again.
+- If you do not sign up, the temporary account and everything kept under it are deleted automatically 30 days after you last used the app.
 
 **b) Learning activity and progress**
 - Your lesson progress, scores, accuracy history, streaks, points, tokens,
@@ -63,6 +68,7 @@ anything from an Apple or Google account beyond what is listed in (a).
 Because SpeakZilla scores pronunciation, using it necessarily involves
 recording your voice. Specifically:
 
+- **Before the first recording:** the app tells you that your speech will be sent for scoring and asks you to agree, before the microphone is used for the first time. This applies whether or not you have an account.
 - **Capture:** while you practise, the app captures your speech as you read
   the sentence aloud.
 - **Processing:** your speech is streamed to **Microsoft Azure AI Speech**,
@@ -148,6 +154,8 @@ will notify you where required.
 
 We keep your account and progress data for as long as your account is active.
 
+**A temporary account** (Section 2(a-1)) that is never turned into a full account is deleted, with everything kept under it, 30 days after it was last used.
+
 The record of speaking attempts described in Section 2(b) is kept for **90 days**, then deleted automatically.
 
 **We do not store your voice recordings from the mobile app at all.** Your
@@ -181,6 +189,8 @@ To exercise any of these, use the in-app **Delete account** option in your profi
 us at **support@speakzilla.app**. We will respond within the timeframe required by
 applicable law. You will not be discriminated against for exercising these
 rights.
+
+If you have not created an account, use **Delete my data** on the sign-up screen, which removes the temporary account at once.
 
 ## 8. Data security
 
