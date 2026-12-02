@@ -341,6 +341,8 @@ const CSS = `
   @media (prefers-reduced-motion:reduce){.totop{transition:none}}
 `
 
+// Store buttons tagged for the stores' campaign reports (speakzilla-mobile/store/CAMPAIGN-LINKS.md, 2026-12-02).
+const CAMPAIGN_JS = `(function(){var ok={tiktok:1,instagram:1,youtube:1};var f=(new URLSearchParams(location.search).get('from')||'').toLowerCase();var c=ok[f]?f:'website',m=ok[f]?'social':'site';document.querySelectorAll('a[href*="apps.apple.com"],a[href*="play.google.com"]').forEach(function(a){var h=a.getAttribute('href');if(/[?&](pt|referrer)=/.test(h))return;if(h.indexOf('apps.apple.com')>-1)a.setAttribute('href',h.split('?')[0].replace('/app/id','/app/apple-store/id')+'?pt=129357328&ct='+c+'&mt=8');else a.setAttribute('href',h+(h.indexOf('?')>-1?'&':'?')+'referrer='+encodeURIComponent('utm_source='+c+'&utm_medium='+m+'&utm_campaign='+c))})})()`
 const TOP_JS = "(function(){var b=document.querySelector('.totop');if(!b)return;function f(){b.classList.toggle('on',scrollY>innerHeight)}addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})})()"
 const totop = (lang) => `<a class="totop" href="#" aria-label="${L[lang].top}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></a>`
 const PLAY_JS = `document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.poster');if(!b)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&playsinline=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');b.replaceWith(Object.assign(document.createElement('div'),{className:'poster'}));document.querySelector('div.poster').appendChild(f)});`
@@ -477,7 +479,7 @@ ${header(lang, tail)}
 </main>
 ${footer(lang)}
 ${totop(lang)}
-<script>${PLAY_JS}${TOP_JS}</script>
+<script>${PLAY_JS}${TOP_JS}${CAMPAIGN_JS}</script>
 </body>
 </html>
 `
