@@ -1,7 +1,7 @@
 # SpeakZilla Privacy Policy
 
 **Effective date:** 19 August 2026
-**Last updated:** 2 December 2026
+**Last updated:** 3 December 2026
 
 SpeakZilla ("SpeakZilla", "we", "us") is a pronunciation-practice app
 operated by Andrew Kim, Ontario, Canada. This policy explains
@@ -55,8 +55,9 @@ see Section 3)*
   IP address, device/browser type, and timestamps), collected by our
   hosting and backend providers through standard server logs.
 
-**f) SpeakZilla Premium** *(only if you open the Premium screen or subscribe)*
-- If you subscribe: the plan you chose, its price and currency, the country or region of your App Store or Google Play account, when your subscription started, renewed, ends or was cancelled, whether you used a free trial, and the store's identifiers for the purchase.
+**f) SpeakZilla Premium** *(only if you open the Premium screen, subscribe or use a gift code)*
+- If you subscribe: the plan you chose, its price and currency, the country or region of your App Store or Google Play account, when your subscription started, renewed, ends or was cancelled, whether you used a free trial or an offer code, and the store's identifiers for the purchase.
+- If you use a gift code from a teacher's link: which code, when you used it, and when your gift Premium ends. Each try at a code is also noted (only the time) and deleted after one day, so that codes can't be guessed. On iPhone the code is redeemed by Apple instead, and only the subscription records above apply.
 - Payment itself is handled entirely by Apple (App Store) or Google (Google Play). We never receive your card number, bank details or billing address.
 - These records are kept for us by RevenueCat (Section 5). The app contacts RevenueCat only when you open the Premium screen, buy or restore a subscription, and RevenueCat hears from Apple or Google when a subscription renews or ends. If you never open the Premium screen, nothing about you is sent to RevenueCat.
 
@@ -107,7 +108,7 @@ We use the data above to:
 - personalise practice (e.g. resurfacing sounds you struggle with);
 - operate, secure, debug, and improve the app;
 - communicate with you about your account (e.g. password resets);
-- provide SpeakZilla Premium if you subscribe: confirm your purchase with Apple or Google, unlock Premium on every device you sign in on, and help with questions about it;
+- provide SpeakZilla Premium if you subscribe or use a gift code: confirm your purchase with Apple or Google or check the gift code (each code once per account), unlock Premium on every device you sign in on, and help with questions about it;
 - tell you when a paid plan becomes available, if you asked us to.
 
 We do **not** sell your personal data, and we do not use your voice
@@ -166,6 +167,8 @@ again or leave the sentence. Where a recording is stored — currently only if y
 it is deleted automatically after **90 days**.
 
 **Premium subscription records** are kept for as long as your account exists, and are deleted with it, including RevenueCat's copy. Apple and Google keep their own records of your purchase under their policies.
+
+**Gift code records** (which code, when, and until when) are kept for as long as your account exists, and are deleted with it. Tries at a code are deleted after one day.
 
 **Sentences you write yourself** are kept until you delete them or your account. The copy of the text that ElevenLabs records when it generates the coach's voice is deleted by us immediately afterwards; ElevenLabs states that it may remain in its backups for up to 30 days. The coach's reading of a sentence is kept with your account until you delete the sentence or your account. Audio in the standard voice exists only on your device and is removed when you delete the sentence or the app.
 
