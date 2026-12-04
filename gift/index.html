@@ -54,6 +54,7 @@
   .foot p{margin:0 0 6px}
   a{color:var(--accent)}
   [hidden]{display:none !important}
+  .small.nopay{color:var(--ink,#0f0e17);font-weight:600}
   :lang(ko) main{word-break:keep-all}
   :lang(ja) h1,:lang(ja) p{text-wrap:pretty}
 </style>
@@ -116,6 +117,8 @@
       back: '이 페이지로 돌아와서 아래 버튼을 눌러요.',
       takeIos: 'Apple에서 선물 받기',
       takeIosSmall: 'Apple 계정 확인이 나오면 진행해 주세요. 코드: ',
+      iosAgain: 'App Store만 열리고 선물 화면이 안 나오면, 이 버튼을 한 번 더 눌러 주세요.',
+      iosNoPay: 'Apple이 선물 대신 구독 구매 화면을 보여 주면 취소를 눌러 주세요. 선물은 결제가 필요 없어요. 이미 SpeakZilla를 구독 중인 Apple 계정은 선물을 받을 수 없어요.',
       afterIos: 'SpeakZilla로 돌아가서 프로필 → Premium을 한 번 눌러 주세요.',
       takeAndroid: '앱에서 선물 받기',
       afterAndroid: '앱에서 "선물 받기"를 누르면 Premium이 바로 시작돼요.',
@@ -139,6 +142,8 @@
       back: 'Come back to this page and tap the button below.',
       takeIos: 'Get the gift from Apple',
       takeIosSmall: 'If Apple asks you to confirm your account, go ahead. Code: ',
+      iosAgain: 'If only the App Store opens and no gift appears, tap this button once more.',
+      iosNoPay: 'If Apple shows a subscription to buy instead of the gift, tap Cancel. The gift never needs payment. An Apple account that already subscribes to SpeakZilla can’t take the gift.',
       afterIos: 'Go back to SpeakZilla and tap Profile → Premium once.',
       takeAndroid: 'Open the gift in the app',
       afterAndroid: 'Tap "Get my gift" in the app and Premium starts right away.',
@@ -162,6 +167,8 @@
       back: 'このページに戻って、下のボタンを押します。',
       takeIos: 'Appleでプレゼントを受け取る',
       takeIosSmall: 'Appleアカウントの確認が出たら、そのまま進めてください。コード：',
+      iosAgain: 'App Storeだけが開いてプレゼントの画面が出ないときは、このボタンをもう一度押してください。',
+      iosNoPay: 'プレゼントの代わりにサブスクリプションの購入画面が出たら、「キャンセル」を押してください。プレゼントに支払いは必要ありません。すでにSpeakZillaを購読中のAppleアカウントでは受け取れません。',
       afterIos: 'SpeakZillaに戻って、プロフィール → Premiumを一度押してください。',
       takeAndroid: 'アプリでプレゼントを受け取る',
       afterAndroid: 'アプリで「プレゼントを受け取る」を押すと、すぐにPremiumが始まります。',
@@ -185,6 +192,8 @@
       back: '回到这个页面，点下面的按钮。',
       takeIos: '在 Apple 领取礼物',
       takeIosSmall: '如果 Apple 要求确认账号，请继续。礼物码：',
+      iosAgain: '如果只打开了 App Store、没有出现礼物，请再点一次这个按钮。',
+      iosNoPay: '如果 Apple 显示的是购买订阅而不是礼物，请点“取消”。领取礼物不需要付款。已经订阅 SpeakZilla 的 Apple 账号不能领取。',
       afterIos: '回到 SpeakZilla，点一次 我的 → Premium。',
       takeAndroid: '在应用里领取礼物',
       afterAndroid: '在应用里点“领取礼物”，Premium 马上开始。',
@@ -208,6 +217,8 @@
       back: '回到這個頁面，點下面的按鈕。',
       takeIos: '在 Apple 領取禮物',
       takeIosSmall: '如果 Apple 要求確認帳號，請繼續。禮物碼：',
+      iosAgain: '如果只開啟了 App Store、沒有出現禮物，請再點一次這個按鈕。',
+      iosNoPay: '如果 Apple 顯示的是購買訂閱而不是禮物，請點「取消」。領取禮物不需要付款。已經訂閱 SpeakZilla 的 Apple 帳號不能領取。',
       afterIos: '回到 SpeakZilla，點一次 我的 → Premium。',
       takeAndroid: '在 App 裡領取禮物',
       afterAndroid: '在 App 裡點「領取禮物」，Premium 馬上開始。',
@@ -257,7 +268,9 @@
     '<li>' + esc(L.level) + '<span class="small">' + esc(L.levelSmall) + '</span></li>' +
     '<li class="now">' + esc(L.back) +
       '<a class="btn primary" href="' + esc(appleUrl) + '">' + esc(L.takeIos) + '</a>' +
-      '<span class="small">' + esc(L.takeIosSmall) + '<span class="code">' + esc(code) + '</span></span></li>' +
+      '<span class="small">' + esc(L.takeIosSmall) + '<span class="code">' + esc(code) + '</span></span>' +
+      '<span class="small">' + esc(L.iosAgain) + '</span>' +
+      '<span class="small nopay">' + esc(L.iosNoPay) + '</span></li>' +
     '<li>' + esc(L.afterIos) + '</li></ol>';
 
   html += '<ol id="steps-android" hidden>' +
