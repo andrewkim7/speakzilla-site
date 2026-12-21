@@ -1,7 +1,7 @@
 # SpeakZilla Privacy Policy
 
 **Effective date:** 19 August 2026
-**Last updated:** 3 December 2026
+**Last updated:** 21 December 2026
 
 SpeakZilla ("SpeakZilla", "we", "us") is a pronunciation-practice app
 operated by Andrew Kim, Ontario, Canada. This policy explains
@@ -58,6 +58,7 @@ see Section 3)*
 **f) SpeakZilla Premium** *(only if you open the Premium screen, subscribe or use a gift code)*
 - If you subscribe: the plan you chose, its price and currency, the country or region of your App Store or Google Play account, when your subscription started, renewed, ends or was cancelled, whether you used a free trial or an offer code, and the store's identifiers for the purchase.
 - If you use a gift code from a teacher's link: which code, when you used it, and when your gift Premium ends. Each try at a code is also noted (only the time) and deleted after one day, so that codes can't be guessed. On iPhone the code is redeemed by Apple instead, and only the subscription records above apply.
+- If you have Premium: whether the monthly summary email is switched on, and which months' summaries were sent to you.
 - Payment itself is handled entirely by Apple (App Store) or Google (Google Play). We never receive your card number, bank details or billing address.
 - These records are kept for us by RevenueCat (Section 5). The app contacts RevenueCat only when you open the Premium screen, buy or restore a subscription, and RevenueCat hears from Apple or Google when a subscription renews or ends. If you never open the Premium screen, nothing about you is sent to RevenueCat.
 
@@ -109,6 +110,7 @@ We use the data above to:
 - operate, secure, debug, and improve the app;
 - communicate with you about your account (e.g. password resets);
 - provide SpeakZilla Premium if you subscribe or use a gift code: confirm your purchase with Apple or Google or check the gift code (each code once per account), unlock Premium on every device you sign in on, and help with questions about it;
+- send Premium learners a monthly summary of their own practice by email: the sounds that improved, the days practised and the next sound to work on. It is sent only after a month you practised in, and you can turn it off at any time in Profile or with the link in the email;
 - tell you when a paid plan becomes available, if you asked us to.
 
 We do **not** sell your personal data, and we do not use your voice
@@ -125,7 +127,7 @@ processes data on our behalf under their own terms and security controls:
 | **Microsoft Azure AI Speech** | Speech recognition + pronunciation assessment; text-to-speech | Audio clips and reference text, including the text of sentences you write yourself |
 | **ElevenLabs** | Generating the coach's voice for sentences you write yourself | The text of the sentence only. No name, email address or account identifier |
 | **Cloudflare** | Website hosting and delivery | Technical/log data (e.g. IP) |
-| **Resend** | Delivering account email (confirming your address, password resets) | Your email address and the message |
+| **Resend** | Delivering account email (confirming your address, password resets) and, for Premium learners, the monthly summary | Your email address and the message |
 | **Expo (EAS Update)** | Delivering app updates | Technical data (e.g. IP, app version, device platform) and an anonymous per-install identifier used to count update downloads. No account data |
 | **RevenueCat** | Managing Premium subscriptions: confirming purchases with Apple and Google, and keeping each subscription's status | A random account identifier (not your name or email address), the subscription records in Section 2(f), device platform, app version and IP address. Only when you open the Premium screen, buy or restore, and when a subscription renews or ends |
 
@@ -169,6 +171,8 @@ it is deleted automatically after **90 days**.
 **Premium subscription records** are kept for as long as your account exists, and are deleted with it, including RevenueCat's copy. Apple and Google keep their own records of your purchase under their policies.
 
 **Gift code records** (which code, when, and until when) are kept for as long as your account exists, and are deleted with it. Tries at a code are deleted after one day.
+
+**The record of which monthly summaries were sent** is kept for as long as your account exists, and is deleted with it.
 
 **Sentences you write yourself** are kept until you delete them or your account. The copy of the text that ElevenLabs records when it generates the coach's voice is deleted by us immediately afterwards; ElevenLabs states that it may remain in its backups for up to 30 days. The coach's reading of a sentence is kept with your account until you delete the sentence or your account. Audio in the standard voice exists only on your device and is removed when you delete the sentence or the app.
 
