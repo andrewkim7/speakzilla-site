@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakZilla</title>
+<!-- Shown after the Unsubscribe link in the monthly summary email (speakzilla-mobile/supabase/functions/monthly-summary).
+     The function turns the email off and sends the browser here: ?l= the learner's language, ?e=1 when the link could
+     not be checked. Not linked from the site, noindex. Nothing is stored or sent. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f0e17;--night:#0e2229;--paper:#f2f8f8;--surface:#fff;--muted:#6e6d7a;--accent:#ff6b35;
+        --border:#e1eaea;--ok:#00c9a7;--okdeep:#00795f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{background:var(--night);padding:14px 0}
+  .wrap{max-width:460px;margin:0 auto;padding:0 16px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .brand span{font-family:Fredoka,sans-serif;font-size:18px;font-weight:700}
+  main{background:var(--surface);border-radius:20px;padding:30px 22px;margin:28px auto 40px;text-align:center}
+  .zilla{width:96px;height:96px;margin:0 auto 12px;display:block;border-radius:24px}
+  h1{font-family:Fredoka,sans-serif;font-size:24px;line-height:1.3;margin:0 0 8px}
+  p{margin:0 0 14px;font-size:15px}
+  p.lede{color:var(--muted);margin-bottom:20px}
+  a.btn{display:block;width:100%;text-decoration:none;border-radius:14px;padding:14px 16px;margin:8px 0 0;
+        font:700 16px system-ui,sans-serif;background:var(--accent);color:#fff;box-shadow:0 3px 0 #d9521f}
+  a.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9521f}
+  a.store{display:inline-block;margin-top:14px;color:var(--okdeep);font-weight:600;font-size:14px}
+  .foot{border-top:1px solid var(--border);margin-top:22px;padding-top:16px;font-size:13px;color:var(--muted)}
+  .foot p{margin:0;font-size:13px}
+  .foot a{color:var(--okdeep)}
+  [hidden]{display:none !important}
+  :lang(ko) main{word-break:keep-all}
+  :lang(ja) h1,:lang(ja) p{text-wrap:pretty}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="brand" href="/"><img src="/assets/icon.png" alt=""><span>SpeakZilla</span></a></div>
+</header>
+<div class="wrap">
+  <main>
+    <img class="zilla" src="/assets/zilla-hello.webp" alt="">
+    <h1 id="title">SpeakZilla</h1>
+    <div id="body"></div>
+    <noscript><p>You are unsubscribed from the monthly summary email.</p></noscript>
+  </main>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var LANGS = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant'];
+  function pickLang() {
+    var asked = q.get('l');
+    if (LANGS.indexOf(asked) >= 0) return asked;
+    for (var i = 0, ls = navigator.languages || [navigator.language || 'en']; i < ls.length; i++) {
+      var tag = String(ls[i]).toLowerCase(), l = tag.slice(0, 2);
+      if (l === 'ko' || l === 'ja' || l === 'en') return l;
+      if (l === 'zh') return /hant|-tw|-hk|-mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+    }
+    return 'en';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  var HELP = '<a href="mailto:support@speakzilla.app">support@speakzilla.app</a>';
+  var TEXT = {
+    "en": {
+      "title": "You’re unsubscribed",
+      "body": "You won’t get the monthly summary by email any more.",
+      "keep": "Your summary is still in the app each month, in Profile → Your month.",
+      "back": "Changed your mind? Turn “Monthly summary by email” back on in Profile.",
+      "badT": "This link didn’t work",
+      "bad": "To stop the email, turn off “Monthly summary by email” in Profile, in the SpeakZilla app, or write to us.",
+      "help": "Any trouble? "
+    },
+    "ko": {
+      "title": "수신 거부되었습니다",
+      "body": "이제 월간 요약 이메일을 보내지 않습니다.",
+      "keep": "요약은 매달 앱의 프로필 → 나의 한 달에서 계속 볼 수 있어요.",
+      "back": "마음이 바뀌면 프로필에서 “월간 요약 이메일”을 다시 켜 주세요.",
+      "badT": "링크가 작동하지 않았어요",
+      "bad": "메일을 받지 않으려면 SpeakZilla 앱의 프로필에서 “월간 요약 이메일”을 끄거나, 저희에게 메일을 보내 주세요.",
+      "help": "문제가 있나요? "
+    },
+    "ja": {
+      "title": "配信を停止しました",
+      "body": "月間サマリーのメールは今後届きません。",
+      "keep": "まとめは毎月、アプリのプロフィール → あなたの1か月でご覧いただけます。",
+      "back": "再開したいときは、プロフィールの「月間サマリーをメールで受け取る」をオンにしてください。",
+      "badT": "リンクを確認できませんでした",
+      "bad": "メールを停止するには、SpeakZillaアプリのプロフィールで「月間サマリーをメールで受け取る」をオフにするか、下記までご連絡ください。",
+      "help": "お困りですか？ "
+    },
+    "zh-Hans": {
+      "title": "已退订",
+      "body": "之后不会再发送每月总结邮件。",
+      "keep": "每月的总结仍然可以在应用里查看：我的 → 你的这个月。",
+      "back": "改变主意了？在“我的”里重新开启“通过电子邮件接收每月总结”。",
+      "badT": "这个链接无效",
+      "bad": "如果不想再收到邮件，请在 SpeakZilla 应用的“我的”里关闭“通过电子邮件接收每月总结”，或者写信给我们。",
+      "help": "遇到问题？"
+    },
+    "zh-Hant": {
+      "title": "已取消訂閱",
+      "body": "之後不會再寄每月總結的電子郵件。",
+      "keep": "每月的總結仍然可以在 App 裡查看：我的 → 你的這個月。",
+      "back": "改變心意了？在「我的」裡重新開啟「用電子郵件收每月總結」。",
+      "badT": "這個連結無效",
+      "bad": "如果不想再收到信，請在 SpeakZilla App 的「我的」裡關閉「用電子郵件收每月總結」，或者寫信給我們。",
+      "help": "遇到問題？"
+    }
+  };
+  var lang = pickLang(), L = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = L.title + ' · SpeakZilla';
+  document.querySelector('.brand').href = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
+  var bad = q.get('e') === '1';   // the function could not check the link (supabase/functions/monthly-summary)
+  document.getElementById('title').textContent = bad ? L.badT : L.title;
+  document.getElementById('body').innerHTML = bad
+    ? '<p class="lede" style="margin-bottom:0">' + esc(L.bad) + '</p><div class="foot"><p>' + HELP + '</p></div>'
+    : '<p>' + esc(L.body) + '</p><p class="lede" style="margin-bottom:0">' + esc(L.keep) + '</p>' +
+      '<div class="foot"><p>' + esc(L.back) + '</p></div>';
+})();
+</script>
+</body>
+</html>

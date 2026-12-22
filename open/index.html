@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakZilla</title>
+<!-- Where the monthly summary email's button lands (speakzilla-mobile/supabase/functions/monthly-summary). Mail apps
+     will not open an app's own link, so the email links here and this page's button opens the app. ?l= picks the
+     language (the email's); &app=staging opens the staging app. Not linked from the site, noindex. Nothing is stored or sent. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f0e17;--night:#0e2229;--paper:#f2f8f8;--surface:#fff;--muted:#6e6d7a;--accent:#ff6b35;
+        --border:#e1eaea;--ok:#00c9a7;--okdeep:#00795f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{background:var(--night);padding:14px 0}
+  .wrap{max-width:460px;margin:0 auto;padding:0 16px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .brand span{font-family:Fredoka,sans-serif;font-size:18px;font-weight:700}
+  main{background:var(--surface);border-radius:20px;padding:30px 22px;margin:28px auto 40px;text-align:center}
+  .zilla{width:96px;height:96px;margin:0 auto 12px;display:block;border-radius:24px}
+  h1{font-family:Fredoka,sans-serif;font-size:24px;line-height:1.3;margin:0 0 8px}
+  p{margin:0 0 14px;font-size:15px}
+  p.lede{color:var(--muted);margin-bottom:20px}
+  a.btn{display:block;width:100%;text-decoration:none;border-radius:14px;padding:14px 16px;margin:8px 0 0;
+        font:700 16px system-ui,sans-serif;background:var(--accent);color:#fff;box-shadow:0 3px 0 #d9521f}
+  a.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9521f}
+  a.store{display:inline-block;margin-top:14px;color:var(--okdeep);font-weight:600;font-size:14px}
+  .foot{border-top:1px solid var(--border);margin-top:22px;padding-top:16px;font-size:13px;color:var(--muted)}
+  .foot p{margin:0;font-size:13px}
+  .foot a{color:var(--okdeep)}
+  [hidden]{display:none !important}
+  :lang(ko) main{word-break:keep-all}
+  :lang(ja) h1,:lang(ja) p{text-wrap:pretty}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="brand" href="/"><img src="/assets/icon.png" alt=""><span>SpeakZilla</span></a></div>
+</header>
+<div class="wrap">
+  <main>
+    <img class="zilla" src="/assets/zilla-hello.webp" alt="">
+    <h1 id="title">SpeakZilla</h1>
+    <div id="body"></div>
+    <noscript><p>Open the SpeakZilla app on your phone. Your summary is in Profile.</p></noscript>
+  </main>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var LANGS = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant'];
+  function pickLang() {
+    var asked = q.get('l');
+    if (LANGS.indexOf(asked) >= 0) return asked;
+    for (var i = 0, ls = navigator.languages || [navigator.language || 'en']; i < ls.length; i++) {
+      var tag = String(ls[i]).toLowerCase(), l = tag.slice(0, 2);
+      if (l === 'ko' || l === 'ja' || l === 'en') return l;
+      if (l === 'zh') return /hant|-tw|-hk|-mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+    }
+    return 'en';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  var HELP = '<a href="mailto:support@speakzilla.app">support@speakzilla.app</a>';
+  var TEXT = {
+    "en": {
+      "title": "Your month is ready",
+      "lede": "Open SpeakZilla to see it and to practise your next sound.",
+      "btn": "Open SpeakZilla",
+      "where": "In the app: Profile → Your month",
+      "none": "SpeakZilla isn’t on this phone?",
+      "ios": "Get it on the App Store",
+      "android": "Get it on Google Play",
+      "desktop": "Open SpeakZilla on your phone. Your summary is in Profile → Your month.",
+      "help": "Any trouble? "
+    },
+    "ko": {
+      "title": "한 달 요약이 준비됐어요",
+      "lede": "SpeakZilla를 열어 요약을 보고, 다음 소리를 연습해 보세요.",
+      "btn": "SpeakZilla 열기",
+      "where": "앱에서: 프로필 → 나의 한 달",
+      "none": "이 휴대폰에 SpeakZilla가 없나요?",
+      "ios": "App Store에서 받기",
+      "android": "Google Play에서 받기",
+      "desktop": "휴대폰에서 SpeakZilla를 열어 주세요. 요약은 프로필 → 나의 한 달에 있어요.",
+      "help": "문제가 있나요? "
+    },
+    "ja": {
+      "title": "1か月のまとめができました",
+      "lede": "SpeakZillaを開いて、まとめを見て、次の音を練習しましょう。",
+      "btn": "SpeakZillaを開く",
+      "where": "アプリでは：プロフィール → あなたの1か月",
+      "none": "このスマートフォンにSpeakZillaがありませんか？",
+      "ios": "App Storeで入手",
+      "android": "Google Playで入手",
+      "desktop": "スマートフォンでSpeakZillaを開いてください。まとめはプロフィール → あなたの1か月にあります。",
+      "help": "お困りですか？ "
+    },
+    "zh-Hans": {
+      "title": "你的每月总结准备好了",
+      "lede": "打开 SpeakZilla 看看总结，再练练下一个音。",
+      "btn": "打开 SpeakZilla",
+      "where": "在应用里：我的 → 你的这个月",
+      "none": "这部手机上没有 SpeakZilla？",
+      "ios": "在 App Store 下载",
+      "android": "在 Google Play 下载",
+      "desktop": "请在手机上打开 SpeakZilla。总结在 我的 → 你的这个月。",
+      "help": "遇到问题？"
+    },
+    "zh-Hant": {
+      "title": "你的每月總結準備好了",
+      "lede": "開啟 SpeakZilla 看看總結，再練練下一個音。",
+      "btn": "開啟 SpeakZilla",
+      "where": "在 App 裡：我的 → 你的這個月",
+      "none": "這支手機上沒有 SpeakZilla？",
+      "ios": "在 App Store 下載",
+      "android": "在 Google Play 下載",
+      "desktop": "請在手機上開啟 SpeakZilla。總結在 我的 → 你的這個月。",
+      "help": "遇到問題？"
+    }
+  };
+  var lang = pickLang(), L = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = L.title + ' · SpeakZilla';
+  document.querySelector('.brand').href = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
+  var APP_STORE = 'https://apps.apple.com/app/id6805255043';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.speakzilla.app';
+  var staging = q.get('app') === 'staging';
+  var scheme = staging ? 'speakzilla-staging' : 'speakzilla';
+  var pkg = staging ? 'com.speakzilla.app.staging' : 'com.speakzilla.app';
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  document.getElementById('title').textContent = L.title;
+  var html = '';
+  if (ios || android) {
+    // Android: an intent link, so a phone without the app lands on Google Play. iPhone: the app's own link scheme;
+    // Safari says so itself when the app is not there, and the store link sits right below.
+    var appUrl = android
+      ? 'intent://open#Intent;scheme=' + scheme + ';package=' + pkg + ';S.browser_fallback_url=' + encodeURIComponent(staging ? location.href : PLAY) + ';end'
+      : scheme + '://open';
+    html += '<p class="lede">' + esc(L.lede) + '</p>' +
+      '<a class="btn" href="' + esc(appUrl) + '">' + esc(L.btn) + '</a>' +
+      '<p style="margin:14px 0 0;color:var(--muted);font-size:13px">' + esc(L.where) + '</p>' +
+      '<div class="foot"><p>' + esc(L.none) + '<br><a class="store" style="margin-top:4px" href="' + (ios ? APP_STORE : PLAY) + '">' + esc(ios ? L.ios : L.android) + '</a></p></div>';
+  } else {
+    html += '<p class="lede" style="margin-bottom:0">' + esc(L.desktop) + '</p>' +
+      '<div class="foot"><p><a href="' + APP_STORE + '">' + esc(L.ios) + '</a> &nbsp;·&nbsp; <a href="' + PLAY + '">' + esc(L.android) + '</a></p></div>';
+  }
+  document.getElementById('body').innerHTML = html;
+})();
+</script>
+</body>
+</html>
